@@ -1,0 +1,47 @@
+{# Variables: direction, stage, sentiment, sender_name, sender_title, recipient_names, company_name, industry, topic, trackers (list), prior_summary (str), is_late_stage (bool), is_exec (bool) #}
+{%- set opener_pos = ["Hi " ~ recipient_names, "Hello " ~ recipient_names, "Hey " ~ recipient_names] -%}
+{%- set opener_neu = ["Hi " ~ recipient_names, "Hi team"] -%}
+{%- set opener_neg = ["Hi " ~ recipient_names] -%}
+{%- if sentiment == "Positive" -%}{%- set opener = opener_pos[seq % opener_pos|length] -%}
+{%- elif sentiment == "Neutral" -%}{%- set opener = opener_neu[seq % opener_neu|length] -%}
+{%- else -%}{%- set opener = opener_neg[seq % opener_neg|length] -%}{%- endif -%}
+{{ opener }},
+
+{% if prior_summary and (stage in ["Demo","Proposal","Negotiation","Closed-Won","Closed-Lost"]) %}As discussed in our last exchange ({{ prior_summary }}), {% elif prior_summary %}Following up on our prior thread ({{ prior_summary }}), {% endif -%}
+{%- if direction == "outbound" -%}
+{%- if stage == "Prospecting" -%}
+I'm reaching out because teams at {{ industry }} companies like {{ company_name }} keep telling us about {{ topic }}. Curious whether that resonates with what you're seeing on your side.
+{%- elif stage == "Qualified" -%}
+I wanted to dig a bit deeper into {{ topic }} and how it maps to {{ company_name }}'s priorities this quarter. Would a 20-minute scoping call this week or next make sense?
+{%- elif stage == "Demo" -%}
+Quick note ahead of the demo: I'll focus the walkthrough on {{ topic }} so we don't waste your time. Anything specific you'd like the team to see live?
+{%- elif stage == "Proposal" -%}
+Putting together the proposal now around {{ topic }}. Wanted to confirm the scope and pricing tier we discussed, and flag the items that will need legal review.
+{%- elif stage == "Negotiation" -%}
+Sharing our position on {{ topic }} ahead of the procurement call. We can flex on a few terms — happy to walk through the redlines together.
+{%- elif stage == "Closed-Won" -%}
+Excited to kick this off. Sending the onboarding plan separately; the first week focuses on {{ topic }}.
+{%- else -%}
+Appreciate the time you and the team invested. Closing the loop on {{ topic }} — if priorities shift, we'd welcome a fresh conversation.
+{%- endif -%}
+{%- else -%}{# inbound #}
+{%- if sentiment == "Positive" -%}
+Thanks for sending this through. {{ topic | capitalize }} is exactly the area we wanted to focus on. I'll loop in {{ recipient_names }} on our side and we should be able to come back with a clear next step within the next couple of days.
+{%- elif sentiment == "Neutral" -%}
+Got it — appreciate the detail. Let me run {{ topic }} past the internal team and circle back. A few clarifying questions will probably follow.
+{%- else -%}
+I want to be upfront: we have some concerns with {{ topic }} as currently framed. The timing is also tight on our side. Can we talk through alternatives before pushing this further?
+{%- endif -%}
+{%- endif %}
+
+{% if trackers %}For context, the items most relevant on our side are: {{ trackers | join(", ") }}.{% endif %}
+
+{% if is_exec and direction == "outbound" %}Happy to keep this short — let me know if a 15-minute slot works.{% elif direction == "outbound" %}I've attached a one-pager and the latest architecture notes; let me know if anything is missing.{% endif %}
+
+{% if direction == "outbound" %}
+Best,
+{{ sender_name }}{% if sender_title %} — {{ sender_title }}{% endif %}
+{% else %}
+Thanks,
+{{ sender_name }}{% if sender_title %} — {{ sender_title }}, {{ company_name }}{% endif %}
+{% endif %}

@@ -1,0 +1,42 @@
+key: finserv
+industry: Financial Services
+deal_cycle_days:
+  Startup:    {mu: 40,  sigma: 10, low: 30, high: 65}
+  Scaleup:    {mu: 65,  sigma: 15, low: 35, high: 90}
+  Enterprise: {mu: 85,  sigma: 18, low: 55, high: 90}
+acv_usd:
+  Startup:    {min: 12000,   max: 60000}
+  Scaleup:    {min: 60000,   max: 250000}
+  Enterprise: {min: 180000,  max: 1500000}
+base_acv:
+  Startup:    14000
+  Scaleup:    75000
+  Enterprise: 320000
+role_pools:
+  exec:      [Chief Risk Officer, CFO, CISO]
+  buyer:     [Head of Compliance, VP Risk, Director of Fraud Operations, Treasury Director]
+  technical: [Quant Engineer, Risk Platform Engineer, Core Banking Lead, Integration Architect]
+  procurement: [Vendor Risk Manager, Procurement Lead]
+  legal:     [Regulatory Counsel, BSA Officer]
+trackers:
+  compliance: [PCI-DSS, KYC, AML, SOX, GLBA]
+  technical:  [core banking, Plaid, ACH, ISO 20022, real-time payments, fraud scoring]
+  business:   [chargeback rate, false-positive rate, regulator readiness, time-to-decision]
+email_topics_by_stage:
+  Prospecting:  ["rising chargeback rates", "regulator focus", "ops backlog"]
+  Qualified:    ["data residency", "in-scope PCI environment", "fraud SLA"]
+  Demo:         ["rules engine demo", "model explainability", "case review tooling"]
+  Proposal:     ["regulator-ready audit trail", "RFP scoring", "SaaS vs on-prem"]
+  Negotiation:  ["SOC2 + PCI-DSS evidence", "indemnity caps", "termination for convenience"]
+  Closed-Won:   ["risk committee readout", "regulator notification"]
+  Closed-Lost:  ["incumbent renewal", "in-house build", "regulator caution"]
+meeting_titles_by_stage:
+  Prospecting: "Discovery Call"
+  Qualified:   "Risk & Compliance Scoping"
+  Demo:        "Platform Demo"
+  Proposal:    "Technical Deep Dive (PCI/KYC)"
+  Negotiation: "Proposal Review with Legal"
+  Closed-Won:  "Final Decision"
+  Closed-Lost: "Final Decision"
+loss_reasons: [regulator pushback, in-house build chosen, incumbent renewal, indemnity terms unacceptable, budget freeze]
+hq_locales: [en_US, en_GB, en_CA]

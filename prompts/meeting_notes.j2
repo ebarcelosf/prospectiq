@@ -1,0 +1,32 @@
+{# Variables: title, stage, sentiment, company_name, industry, attendee_names (list), trackers (list),
+   follow_up, must_reference_prior_email (bool), prior_summary (str), loss_reason (optional) #}
+Meeting: {{ title }} ({{ stage }}) with {{ company_name }}.
+Attendees: {{ attendee_names | join(", ") }}.
+{% if must_reference_prior_email and prior_summary %}
+Picking up where we left off in email ({{ prior_summary }}), the conversation focused on how {{ industry }} buyers think about {{ trackers[0] if trackers else "this initiative" }}.
+{% elif prior_summary %}
+Built on the prior email thread ({{ prior_summary }}). The team walked through the current state and the agreed-on success metrics.
+{% else %}
+Opening discussion centred on the current state at {{ company_name }} and what success looks like over the next two quarters.
+{% endif %}
+{% if sentiment == "Positive" %}
+Energy was high. The team specifically called out {{ trackers | join(" and ") if trackers else "the integration story" }} as differentiators. There was clear alignment on scope and next steps.
+{% elif sentiment == "Neutral" %}
+Conversation was constructive but exploratory. The team raised valid questions on {{ trackers | join(", ") if trackers else "scope and timing" }} and asked for follow-up materials before committing.
+{% else %}
+The room was guarded. {% if loss_reason %}{{ loss_reason | capitalize }} came up explicitly.{% endif %} The team pushed back on {{ trackers | join(", ") if trackers else "current scope" }} and asked us to revisit the approach.
+{% endif %}
+
+Decisions / open items:
+- Confirmed focus on {{ trackers[0] if trackers else "the agreed scope" }} for the next checkpoint.
+{% if trackers|length > 1 -%}
+- Logged a follow-up on {{ trackers[1] }}; owner: account team.
+{% endif -%}
+- Procurement and legal will be looped in once the technical scope is signed off.
+
+Risks / watch-outs:
+{% if sentiment == "Negative" %}- Sentiment trending negative; recommend a fast-follow with senior sponsor.
+{% elif stage in ["Proposal", "Negotiation"] %}- Commercial terms still open; close on indemnity and renewal clauses next.
+{% else %}- Keep cadence steady to avoid losing momentum.
+{% endif %}
+Follow-up action (owner: account team): {{ follow_up }}.

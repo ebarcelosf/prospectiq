@@ -1,0 +1,42 @@
+key: manufacturing
+industry: Manufacturing
+deal_cycle_days:
+  Startup:    {mu: 45,  sigma: 12, low: 30, high: 70}
+  Scaleup:    {mu: 70,  sigma: 16, low: 40, high: 90}
+  Enterprise: {mu: 86,  sigma: 14, low: 55, high: 90}
+acv_usd:
+  Startup:    {min: 18000,   max: 80000}
+  Scaleup:    {min: 80000,   max: 350000}
+  Enterprise: {min: 220000,  max: 1800000}
+base_acv:
+  Startup:    20000
+  Scaleup:    95000
+  Enterprise: 360000
+role_pools:
+  exec:      [COO, VP Operations, Plant Director]
+  buyer:     [Director of Operations, Director of Quality, Supply Chain Director, Continuous Improvement Lead]
+  technical: [Controls Engineer, MES Administrator, OT Network Lead, Process Engineer]
+  procurement: [Sourcing Manager, Strategic Buyer]
+  legal:     [Contracts Counsel]
+trackers:
+  compliance: [ISO 9001, IATF 16949, OSHA, ITAR, REACH]
+  technical:  [ERP integration, MES, OEE, SCADA, OPC-UA, PLC]
+  business:   [downtime hours, scrap rate, throughput uplift, supplier scorecard]
+email_topics_by_stage:
+  Prospecting:  ["unplanned downtime", "scrap rates", "supplier variance"]
+  Qualified:    ["ERP system in use", "MES coverage", "plant network constraints"]
+  Demo:         ["line-level dashboard", "OEE drill-down", "alerting rules"]
+  Proposal:     ["pilot line scope", "OT/IT security review", "rollout phasing"]
+  Negotiation:  ["uptime SLAs", "spare parts terms", "site licenses"]
+  Closed-Won:   ["pilot kickoff", "plant tour scheduling"]
+  Closed-Lost:  ["budget freeze", "competing ERP module", "OT security concerns"]
+meeting_titles_by_stage:
+  Prospecting: "Discovery Call"
+  Qualified:   "Operations Scoping"
+  Demo:        "Plant-Floor Demo"
+  Proposal:    "Technical Deep Dive (MES/ERP)"
+  Negotiation: "Proposal & Procurement Review"
+  Closed-Won:  "Final Decision"
+  Closed-Lost: "Final Decision"
+loss_reasons: [budget freeze, competing ERP module, OT security concerns, plant manager turnover, deprioritized for capex]
+hq_locales: [en_US, en_GB, de_DE]

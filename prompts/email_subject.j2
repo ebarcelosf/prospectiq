@@ -1,0 +1,40 @@
+{%- set sender = sender_name -%}
+{%- set stage = stage -%}
+{%- set topic = topic -%}
+{%- if direction == "outbound" -%}
+{%- if stage in ["Prospecting", "Qualified"] -%}
+{%- set pool = [
+  "Quick thought on " ~ topic,
+  ("Re: " ~ topic ~ " at " ~ company_name),
+  ("Worth a chat? " ~ topic),
+  ("Idea for " ~ company_name ~ ": " ~ topic),
+] -%}
+{%- elif stage in ["Demo", "Proposal"] -%}
+{%- set pool = [
+  ("Demo follow-up — " ~ topic),
+  ("Next steps on " ~ topic),
+  ("Proposal: " ~ topic),
+  ("Recap and " ~ topic),
+] -%}
+{%- elif stage == "Negotiation" -%}
+{%- set pool = [
+  ("Redlines on " ~ topic),
+  ("Final commercials — " ~ topic),
+  ("MSA notes: " ~ topic),
+  ("Negotiation: " ~ topic),
+] -%}
+{%- else -%}
+{%- set pool = [
+  ("Kickoff: " ~ topic),
+  ("Re: " ~ topic),
+] -%}
+{%- endif -%}
+{%- else -%}
+{%- set pool = [
+  ("Re: " ~ topic),
+  ("Following up on " ~ topic),
+  ("Reply: " ~ topic),
+  ("Question on " ~ topic),
+] -%}
+{%- endif -%}
+{{ pool[seq % pool|length] }}

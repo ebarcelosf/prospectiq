@@ -1,0 +1,42 @@
+key: saas
+industry: SaaS
+deal_cycle_days:
+  Startup:    {mu: 35,  sigma: 10, low: 30, high: 60}
+  Scaleup:    {mu: 55,  sigma: 15, low: 30, high: 90}
+  Enterprise: {mu: 80,  sigma: 20, low: 45, high: 90}
+acv_usd:
+  Startup:    {min: 6000,    max: 25000}
+  Scaleup:    {min: 25000,   max: 120000}
+  Enterprise: {min: 100000,  max: 800000}
+base_acv:
+  Startup:    9000
+  Scaleup:    40000
+  Enterprise: 180000
+role_pools:
+  exec:      [CEO, COO, CRO]
+  buyer:     [VP Engineering, Head of Platform, Director of Product, VP Sales Ops]
+  technical: [Staff Engineer, Platform Engineer, Senior SRE, Backend Lead]
+  procurement: [Procurement Manager, Vendor Manager]
+  legal:     [General Counsel, Privacy Counsel]
+trackers:
+  compliance: [SOC2, GDPR, ISO27001, DPA, SSO/SAML]
+  technical:  [API rate limits, webhook latency, multi-tenant isolation, OAuth scopes, SDK coverage, observability]
+  business:   [seat expansion, MRR uplift, time-to-value, contraction risk, renewal]
+email_topics_by_stage:
+  Prospecting:  ["pain in observability stack", "tool sprawl", "consolidation savings"]
+  Qualified:    ["scoping requirements", "success criteria", "current vendors"]
+  Demo:         ["dashboard walkthrough", "RBAC review", "audit logs"]
+  Proposal:     ["pricing tiers", "SSO add-on", "implementation timeline"]
+  Negotiation:  ["redlines on DPA", "auto-renewal terms", "rate-limit SLA"]
+  Closed-Won:   ["kickoff scheduling", "onboarding checklist"]
+  Closed-Lost:  ["timing", "budget constraints", "incumbent renewal"]
+meeting_titles_by_stage:
+  Prospecting: "Discovery Call"
+  Qualified:   "Qualification Deep Dive"
+  Demo:        "Product Demo"
+  Proposal:    "Technical Deep Dive"
+  Negotiation: "Proposal Review"
+  Closed-Won:  "Final Decision"
+  Closed-Lost: "Final Decision"
+loss_reasons: [budget cut, chose incumbent, deprioritized, lost executive sponsor, security review failed]
+hq_locales: [en_US, en_GB, en_CA, en_AU]

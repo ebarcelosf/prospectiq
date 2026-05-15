@@ -1,0 +1,42 @@
+key: healthcare
+industry: Healthcare
+deal_cycle_days:
+  Startup:    {mu: 50,  sigma: 12, low: 30, high: 75}
+  Scaleup:    {mu: 75,  sigma: 18, low: 45, high: 90}
+  Enterprise: {mu: 88,  sigma: 12, low: 60, high: 90}
+acv_usd:
+  Startup:    {min: 15000,   max: 70000}
+  Scaleup:    {min: 70000,   max: 300000}
+  Enterprise: {min: 200000,  max: 2000000}
+base_acv:
+  Startup:    18000
+  Scaleup:    90000
+  Enterprise: 380000
+role_pools:
+  exec:      [CMIO, CMO, CIO]
+  buyer:     [VP Clinical Operations, Director of Population Health, Director of Revenue Cycle]
+  technical: [EHR Admin, HL7 Integration Lead, Epic Analyst, Informaticist]
+  procurement: [Supply Chain Manager, Contracts Manager]
+  legal:     [Privacy Officer, Compliance Counsel]
+trackers:
+  compliance: [HIPAA, PHI, BAA, HITRUST, 42 CFR Part 2]
+  technical:  [Epic, Cerner, HL7, FHIR, EMR integration, SMART on FHIR]
+  business:   [clinician burnout, length of stay, readmission rate, denial rate]
+email_topics_by_stage:
+  Prospecting:  ["clinician documentation burden", "EHR fatigue", "denial trends"]
+  Qualified:    ["HL7 endpoints inventory", "Epic version", "PHI handling"]
+  Demo:         ["clinical workflow demo", "FHIR mapping", "audit trail review"]
+  Proposal:     ["BAA terms", "implementation phasing", "EHR sandbox access"]
+  Negotiation:  ["HIPAA addendum", "indemnity language", "go-live SLA"]
+  Closed-Won:   ["clinical champion onboarding", "Epic ticket queue"]
+  Closed-Lost:  ["IT roadmap conflict", "Epic-native chosen", "compliance risk"]
+meeting_titles_by_stage:
+  Prospecting: "Discovery Call"
+  Qualified:   "Clinical Workflow Review"
+  Demo:        "Workflow Demo"
+  Proposal:    "Technical Deep Dive (Epic/HL7)"
+  Negotiation: "Proposal & BAA Review"
+  Closed-Won:  "Final Decision"
+  Closed-Lost: "Final Decision"
+loss_reasons: [compliance risk, IT roadmap conflict, Epic-native solution chosen, BAA terms unacceptable, budget reallocated]
+hq_locales: [en_US]
