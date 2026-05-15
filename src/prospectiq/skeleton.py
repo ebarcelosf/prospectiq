@@ -77,6 +77,9 @@ STAGE_MULTIPLIER = {
 WIN_RATE_BY_HEALTH = {Health.POSITIVE: 0.70, Health.NEUTRAL: 0.35, Health.NEGATIVE: 0.10}
 HEALTH_MIX = {Health.POSITIVE: 0.30, Health.NEUTRAL: 0.40, Health.NEGATIVE: 0.30}
 
+# Fraction of deals still open at snapshot time (default; overridable via CLI flag).
+OPEN_DEAL_PROBABILITY = 0.30
+
 # Email sentiment distribution by health — biased toward the safe interior of the enunciado ranges
 # Positive health: Pos 55-70 / Neu 25-35 / Neg ≤10
 # Neutral  health: Pos 25-40 / Neu 35-50 / Neg 15-25
@@ -272,15 +275,16 @@ def _sample_final_stage(rng: RNGBundle, health: Health, is_open: bool) -> DealSt
 
 
 def gen_deal(rng: RNGBundle, pack: IndustryPack, company: Company, contacts: list[Contact],
-             reps: list[SalesRep], idx: int) -> Deal:
+             reps: list[SalesRep], idx: int,
+             open_deal_probability: float = OPEN_DEAL_PROBABILITY) -> Deal:
     # health
     health = rng.py.choices(
         list(HEALTH_MIX.keys()),
         weights=list(HEALTH_MIX.values()),
         k=1,
     )[0]
-    # ~70% closed, ~30% open
-    is_open = rng.np.random() < 0.30
+    # Fraction of deals still open at snapshot time (default OPEN_DEAL_PROBABILITY).
+    is_open = rng.np.random() < open_deal_probability
     stage = _sample_final_stage(rng, health, is_open)
 
     # cycle length 30-90
@@ -583,7 +587,8 @@ def gen_meeting_slots(rng: RNGBundle, pack: IndustryPack, deal: Deal, contacts: 
 # ------------------------- Top-level skeleton build -------------------------
 
 
-def build_skeleton(seed: int, n_companies: int, industry_keys: list[str], packs_by_key: dict[str, IndustryPack]
+def build_skeleton(seed: int, n_companies: int, industry_keys: list[str], packs_by_key: dict[str, IndustryPack],
+                   open_deal_probability: float = OPEN_DEAL_PROBABILITY,
                    ) -> tuple[list[SalesRep], list[Company], list[Contact], list[Deal],
                               list[EmailSlot], list[MeetingSlot], list[DealContext]]:
     rng = RNGBundle.from_seed(seed)
@@ -624,7 +629,8 @@ def build_skeleton(seed: int, n_companies: int, industry_keys: list[str], packs_
         n_deals = int(rng.np.integers(1, 3))
         for _ in range(n_deals):
             cs = contacts_by_company[company.company_id]
-            deal = gen_deal(rng, pack, company, cs, reps, deal_idx)
+            deal = gen_deal(rng, pack, company, cs, reps, deal_idx,
+                            open_deal_probability=open_deal_probability)
             deal_idx += 1
             deals.append(deal)
             rep = next(r for r in reps if r.rep_id == deal.rep_id)

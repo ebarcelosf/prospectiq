@@ -42,6 +42,10 @@ def generate(
     formats: str = typer.Option("csv,json", "--formats", help="CSV of output formats (csv,json)"),
     use_llm: bool = typer.Option(False, "--llm/--no-llm", help="Use Ollama if available (default: Jinja-only)"),
     llm_model: str = typer.Option("llama3.1:8b", "--llm-model", help="Ollama model id"),
+    open_deal_probability: float = typer.Option(
+        0.30, "--open-deal-probability", min=0.0, max=1.0,
+        help="Fraction of deals still open at snapshot (default 0.30)",
+    ),
     packs_dir: Path = typer.Option(Path("industry_packs"), "--packs-dir"),
     prompts_dir: Path = typer.Option(Path("prompts"), "--prompts-dir"),
     cache_dir: Path = typer.Option(Path(".cache/content"), "--cache-dir"),
@@ -73,6 +77,7 @@ def generate(
         n_companies=companies,
         industry_keys=industries_list,
         packs_by_key=packs_by_key,
+        open_deal_probability=open_deal_probability,
     )
 
     # Content
