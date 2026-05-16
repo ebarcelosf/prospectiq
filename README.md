@@ -2,7 +2,7 @@
 
 Implementation of the TSA Technical Challenge. Generates realistic, interconnected demo data for a B2B sales product (companies → contacts → deals → emails → meetings) that satisfies both **structural validation** (FKs, timeline, sentiment ranges, latency) and **qualitative richness** (thread memory, industry trackers, role-aware tone).
 
-> System design is in [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md). The original PDF/docx and sequence diagram are in this repo root.
+> System design: [docs/ProspectIQ_System_Design.pdf](docs/ProspectIQ_System_Design.pdf) (also as `.docx`). Challenge brief: [docs/TSA Technical Challenge (candidates).docx](docs/TSA%20Technical%20Challenge%20%28candidates%29.docx).
 
 ## Para o avaliador apressado (4 arquivos)
 
@@ -137,7 +137,8 @@ src/prospectiq/
 industry_packs/      YAML packs: saas, healthcare, finserv, manufacturing
 prompts/             Jinja templates used both as Jinja output and as LLM prompts
 tests/               pytest + hypothesis (13 tests)
-docs/SYSTEM_DESIGN.md  Full design document
+docs/ProspectIQ_System_Design.pdf  Full design document (also .docx)
+docs/TSA Technical Challenge (candidates).docx  Original challenge brief
 ```
 
 ## License & credits
